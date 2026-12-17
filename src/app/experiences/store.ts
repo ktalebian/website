@@ -23,7 +23,7 @@ export const experiences: Experience[] = [
     company: "Twilio",
     companyLogo: "/images/twilio.webp",
     position: "Principal-level R&D",
-    duration: "Started 01/2025",
+    duration: "01/2025 – 11/2025",
     location: "Vancouver, British Columbia, Canada",
     pageTitle: "AI Research and API Design at Twilio",
     description:

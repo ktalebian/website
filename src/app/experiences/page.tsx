@@ -42,6 +42,10 @@ export default function Experiences() {
                 <span className="text-gray-700 font-medium text-sm">
                   {currentRole.company}
                 </span>
+                <span className="text-gray-400 text-xs">•</span>
+                <span className="text-gray-600 text-sm">
+                  {currentRole.duration}
+                </span>
                 <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
                   Current
                 </span>

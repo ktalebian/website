@@ -55,7 +55,7 @@ export default function IOSLayout({ children }: IOSLayoutProps) {
     <div className="bg-gray-100 h-[100dvh] flex flex-col relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-300"></div>
 
-      <div className="relative z-20 flex justify-between items-center px-6 pt-4 pb-1 text-black text-sm font-semibold flex-shrink-0">
+      <header className="relative z-20 flex justify-between items-center px-6 pt-4 pb-1 text-black text-sm font-semibold flex-shrink-0">
         <div className="font-bold text-base tracking-tight">{currentTime}</div>
         <button
           type="button"
@@ -80,7 +80,7 @@ export default function IOSLayout({ children }: IOSLayoutProps) {
             <div className="w-0.5 h-1.5 bg-black rounded-r-sm ml-0.5"></div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Each page scrolls inside its own panel while the status bar stays put. */}
       <div
@@ -91,18 +91,20 @@ export default function IOSLayout({ children }: IOSLayoutProps) {
           }
         }}
       >
-        <div className="max-w-xl mx-auto h-full flex flex-col w-full px-6">
+        <main className="max-w-xl mx-auto h-full flex flex-col w-full px-6">
           {children}
-        </div>
+        </main>
       </div>
       {pathname !== "/" && (
-        <Link href="/">
-          <div className="relative z-10 px-6 pb-6 pt-4 cursor-pointer flex-shrink-0">
-            <div className="flex justify-center">
-              <div className="w-32 h-1 bg-black/60 rounded-full hover:bg-black/80 transition-colors"></div>
-            </div>
-          </div>
-        </Link>
+        <footer className="relative z-10 shrink-0">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            className="flex justify-center px-6 pb-6 pt-4"
+          >
+            <span className="w-32 h-1 bg-black/60 rounded-full hover:bg-black/80 transition-colors" />
+          </Link>
+        </footer>
       )}
     </div>
   );

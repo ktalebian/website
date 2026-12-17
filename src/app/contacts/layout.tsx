@@ -1,24 +1,22 @@
-import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Information",
+export const metadata = pageMetadata({
+  title: "Contact and Professional Profiles",
   description:
-    "Get in touch with Kousha Talebian. Email: k@ousha.me, Phone: +1 (778) 651-9569. Located in Vancouver, BC, Canada.",
-  openGraph: {
-    title: "Contact Kousha Talebian",
-    description:
-      "Get in touch with Kousha Talebian - Principal Engineer at Twilio.",
-    url: "https://koushatalebian.com/contacts",
-  },
-  alternates: {
-    canonical: "https://koushatalebian.com/contacts",
-  },
-};
+    "Contact Kousha Talebian, a principal engineer in Vancouver, BC. Find his email, phone number, LinkedIn profile, GitHub projects and résumé.",
+  path: "/contacts",
+});
 
 export default function ContactsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <Breadcrumbs name="Contact" path="/contacts" />
+      {children}
+    </>
+  );
 }

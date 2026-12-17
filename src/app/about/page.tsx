@@ -7,26 +7,20 @@ import {
 } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
-import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Kousha Talebian",
+export const metadata = pageMetadata({
+  title: "From Physics to Software Engineering",
   description:
-    "Learn about Kousha Talebian, Principal Engineer at Twilio with 15+ years of experience. Iranian Canadian developer passionate about travel, cooking, and building innovative solutions.",
-  openGraph: {
-    title: "About Kousha Talebian",
-    description:
-      "Learn about Kousha Talebian, Principal Engineer at Twilio with 15+ years of experience.",
-    url: "https://koushatalebian.com/about",
-  },
-  alternates: {
-    canonical: "https://koushatalebian.com/about",
-  },
-};
+    "Meet Kousha Talebian, an Iranian Canadian engineer in Vancouver. Read how building Neopets pages led to a career in software and AI at Twilio.",
+  path: "/about",
+});
 
 export default function About() {
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
+      <Breadcrumbs name="About" path="/about" />
       <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
         <div className="flex-1 overflow-y-auto min-h-0">
           <PageHeader
@@ -37,9 +31,9 @@ export default function About() {
           />
           <div className="p-6 space-y-6">
             <div>
-              <h3 className="text-black font-medium text-base mb-3">
+              <h2 className="text-black font-medium text-base mb-3">
                 My Story
-              </h3>
+              </h2>
               <div className="space-y-4 text-gray-700 text-sm leading-relaxed">
                 <p>
                   Hey there! 👋 I&apos;m Kousha! I&apos;m an Iranian Canadian
@@ -49,10 +43,9 @@ export default function About() {
                 <p>
                   My journey started in Physics and Biomedical Engineering, but
                   I quickly realized I craved something faster-paced. After
-                  univeristy, I moved to San Francisco, slept on my
-                  friend&apos;s coach for two weeks until I found my first job,
-                  and I loved fast-pace market software engineering and San
-                  Francisco offered.
+                  university, I moved to San Francisco and slept on a
+                  friend&apos;s couch for two weeks until I found my first job.
+                  I loved the pace of software engineering in the Bay Area.
                 </p>
                 <p>
                   I actually got into coding in the most unexpected way:{" "}
@@ -93,15 +86,25 @@ export default function About() {
                   exploring how to secure Agent-to-Agent communication.
                 </p>
                 <p>
-                  Ready to build something amazing together? Let&apos;s chat!
+                  One of my{" "}
+                  <Link href="/projects" className="text-blue-700 underline">
+                    side projects
+                  </Link>{" "}
+                  started with a question about everyday life in Vancouver. How
+                  often can you fit a walk into a rainy day? If you have a
+                  question of your own,{" "}
+                  <Link className="text-blue-700 underline" href="/contacts">
+                    get in touch
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
 
             <div>
-              <h3 className="text-black font-medium text-base mb-3">
+              <h2 className="text-black font-medium text-base mb-3">
                 Quick Facts
-              </h3>
+              </h2>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
@@ -162,9 +165,9 @@ export default function About() {
             </div>
 
             <div>
-              <h3 className="text-black font-medium text-base mb-3">
+              <h2 className="text-black font-medium text-base mb-3">
                 Interests & Hobbies
-              </h3>
+              </h2>
               <div className="flex flex-wrap gap-2">
                 {[
                   "Traveling",

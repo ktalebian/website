@@ -5,37 +5,39 @@ import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
 import { experiences } from "./store";
 
-import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Professional Experience",
+export const metadata = pageMetadata({
+  title: "Engineering Roles at Twilio and iCracked",
   description:
-    "Kousha Talebian's professional journey from Junior Software Engineer to Principal Engineer at Twilio. 15+ years of experience in software development and system architecture.",
-  openGraph: {
-    title: "Kousha Talebian - Professional Experience",
-    description:
-      "Professional journey from Junior Software Engineer to Principal Engineer at Twilio.",
-    url: "https://koushatalebian.com/experiences",
-  },
-  alternates: {
-    canonical: "https://koushatalebian.com/experiences",
-  },
-};
+    "Follow Kousha Talebian’s engineering work at Twilio and iCracked, from embedded Linux and developer tools to distributed systems and voice AI.",
+  path: "/experiences",
+});
 
 export default function Experiences() {
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
+      <Breadcrumbs name="Experience" path="/experiences" />
       <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
         <div className="flex-1 overflow-y-auto min-h-0">
           <PageHeader
             icon={<FaBriefcase className="w-8 h-8 text-white" />}
-            title="Experiences"
-            subtitle="My professional journey"
+            title="Professional Experience"
+            subtitle="From embedded Linux to voice AI"
             gradientFrom="from-blue-500"
             gradientTo="to-blue-600"
             backUrl="/"
           />
 
+          <p className="p-4 text-sm leading-relaxed text-gray-700 border-b border-gray-300/30">
+            I started out writing software for a battery-powered computer. At
+            Twilio I moved from developer tools to the services that run contact
+            centres. Today I work on voice assistants and how AI agents call
+            APIs. Each role below covers a different engineering problem, from
+            getting Linux to boot in seconds to keeping software working during
+            a partial outage.
+          </p>
           <div className="divide-y divide-gray-300/30">
             {experiences.map((experience) => (
               <Link key={experience.id} href={`/experiences/${experience.id}`}>
@@ -51,9 +53,9 @@ export default function Experiences() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-black font-medium text-base">
+                        <h2 className="text-black font-medium text-base">
                           {experience.position}
-                        </h3>
+                        </h2>
                         {experience.current && (
                           <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
                             Current

@@ -6,6 +6,7 @@
     "dev": "next dev --turbopack --port 4041",
     "build": "next build",
     "start": "next start",
+    "seo:check": "node scripts/check-seo.mjs",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
   },
   "dependencies": {

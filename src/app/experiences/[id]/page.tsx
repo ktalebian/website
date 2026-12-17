@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowLeft, FaExternalLinkAlt } from "react-icons/fa";
@@ -9,44 +10,42 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export function generateStaticParams() {
+  return experiences.map(({ id }) => ({ id }));
+}
+
+function getExperience(id: string) {
+  const experience = experiences.find((item) => item.id === id);
+  if (!experience) notFound();
+  return experience;
+}
+
+export async function generateMetadata({ params }: Props) {
   const { id } = await params;
-  const experience = experiences.find((exp) => exp.id === id);
-
-  if (!experience) {
-    return {
-      title: "Experience Not Found",
-    };
-  }
-
-  return {
-    title: `${experience.position} at ${experience.company}`,
-    description: `${experience.description} Technologies: ${experience.technologies.join(", ")}`,
-    openGraph: {
-      title: `${experience.position} at ${experience.company}`,
-      description: experience.description,
-      url: `https://koushatalebian.com/experiences/${id}`,
-    },
-    alternates: {
-      canonical: `https://koushatalebian.com/${id}`,
-    },
-  };
+  const experience = getExperience(id);
+  return pageMetadata({
+    title: experience.pageTitle,
+    description: experience.description,
+    path: `/experiences/${id}`,
+  });
 }
 
 export default async function ExperienceDetail({ params }: Props) {
   const { id } = await params;
-  const experience = experiences.find((exp) => exp.id === id);
-
-  if (!experience) {
-    notFound();
-  }
+  const experience = getExperience(id);
 
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
+      <Breadcrumbs
+        section="experiences"
+        name={experience.position}
+        path={`/experiences/${experience.id}`}
+      />
       <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col short:block short:overflow-y-auto">
         <div className="relative p-6 text-center border-b border-gray-300/30 flex-shrink-0">
           <Link
             href="/experiences"
+            aria-label="Back to all experiences"
             className="absolute left-4 top-1/2 transform -translate-y-1/2 p-2 hover:bg-white/30 rounded-lg transition-colors"
           >
             <FaArrowLeft className="w-5 h-5 text-gray-600" />
@@ -76,58 +75,58 @@ export default async function ExperienceDetail({ params }: Props) {
 
         <div className="flex-1 overflow-y-auto min-h-0">
           <div className="p-6 space-y-6">
-            <div className="grid grid-cols-2 gap-4">
+            <dl className="grid grid-cols-2 gap-4">
               <div>
-                <h4 className="text-gray-600 text-xs uppercase tracking-wide mb-1">
+                <dt className="text-gray-600 text-xs uppercase tracking-wide mb-1">
                   Duration
-                </h4>
-                <p className="text-black text-sm font-medium">
+                </dt>
+                <dd className="text-black text-sm font-medium">
                   {experience.duration}
-                </p>
+                </dd>
               </div>
               <div>
-                <h4 className="text-gray-600 text-xs uppercase tracking-wide mb-1">
+                <dt className="text-gray-600 text-xs uppercase tracking-wide mb-1">
                   Location
-                </h4>
-                <p className="text-black text-sm font-medium">
+                </dt>
+                <dd className="text-black text-sm font-medium">
                   {experience.location}
-                </p>
+                </dd>
               </div>
               {experience.teamSize && (
                 <div>
-                  <h4 className="text-gray-600 text-xs uppercase tracking-wide mb-1">
+                  <dt className="text-gray-600 text-xs uppercase tracking-wide mb-1">
                     Team Size
-                  </h4>
-                  <p className="text-black text-sm font-medium">
+                  </dt>
+                  <dd className="text-black text-sm font-medium">
                     {experience.teamSize}
-                  </p>
+                  </dd>
                 </div>
               )}
               {experience.reportingTo && (
                 <div>
-                  <h4 className="text-gray-600 text-xs uppercase tracking-wide mb-1">
+                  <dt className="text-gray-600 text-xs uppercase tracking-wide mb-1">
                     Reporting To
-                  </h4>
-                  <p className="text-black text-sm font-medium">
+                  </dt>
+                  <dd className="text-black text-sm font-medium">
                     {experience.reportingTo}
-                  </p>
+                  </dd>
                 </div>
               )}
-            </div>
+            </dl>
 
             <div>
-              <h3 className="text-black font-medium text-base mb-2">
+              <h2 className="text-black font-medium text-base mb-2">
                 Role Overview
-              </h3>
+              </h2>
               <p className="text-gray-700 text-sm leading-relaxed">
                 {experience.description}
               </p>
             </div>
 
             <div>
-              <h3 className="text-black font-medium text-base mb-3">
+              <h2 className="text-black font-medium text-base mb-3">
                 Key Achievements
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 {experience.achievements.map((achievement, index) => (
                   <li key={index} className="flex items-start gap-3">
@@ -140,10 +139,21 @@ export default async function ExperienceDetail({ params }: Props) {
               </ul>
             </div>
 
+            <section>
+              <h2 className="text-black font-medium text-base mb-2">
+                {experience.contextTitle}
+              </h2>
+              <div className="space-y-3 text-gray-700 text-sm leading-relaxed">
+                {experience.context.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+
             <div>
-              <h3 className="text-black font-medium text-base mb-3">
+              <h2 className="text-black font-medium text-base mb-3">
                 Technologies & Tools
-              </h3>
+              </h2>
               <div className="flex flex-wrap gap-2">
                 {experience.technologies.map((tech) => (
                   <span
@@ -155,6 +165,25 @@ export default async function ExperienceDetail({ params }: Props) {
                 ))}
               </div>
             </div>
+
+            <section>
+              <h2 className="text-black font-medium text-base mb-3">
+                Related work
+              </h2>
+              <ul className="space-y-3 text-gray-700 text-sm leading-relaxed">
+                {experience.related.map(({ href, label, text }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                    >
+                      {label}
+                    </Link>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
             {experience.companyUrl && (
               <div className="pt-4">

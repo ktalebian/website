@@ -9,9 +9,10 @@ export default function ProjectsWidget() {
     <div className="mb-8">
       <div className="bg-white/60 backdrop-blur-3xl rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h3 className="text-black font-semibold text-xl">Latest Projects</h3>
+          <h2 className="text-black font-semibold text-xl">Latest Projects</h2>
           <Link
             href="/projects"
+            aria-label="View all projects"
             className="whitespace-nowrap text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors"
           >
             View All →
@@ -27,9 +28,9 @@ export default function ProjectsWidget() {
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
-                  <h4 className="text-black font-medium text-lg leading-tight">
+                  <h3 className="text-black font-medium text-lg leading-tight">
                     {project.title}
-                  </h4>
+                  </h3>
                   <p className="text-gray-700 text-sm mt-1 leading-relaxed">
                     {project.description}
                   </p>

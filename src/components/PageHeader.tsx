@@ -28,6 +28,7 @@ export default function PageHeader({
         {backUrl && (
           <Link
             href={backUrl}
+            aria-label="Back to home"
             className="absolute left-4 top-1/2 transform -translate-y-1/2 p-2 hover:bg-white/30 rounded-lg transition-colors"
           >
             <FaArrowLeft className="w-5 h-5 text-gray-600" />

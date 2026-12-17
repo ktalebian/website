@@ -18,7 +18,7 @@ export default function Dock() {
     <div className="relative z-10 -mx-4 min-[360px]:-mx-2 sm:mx-0 md:px-6 pb-6">
       <div className="bg-white/60 backdrop-blur-3xl rounded-2xl p-2 md:p-3 border border-gray-300/50 shadow-2xl">
         <div className="flex justify-center items-center gap-0.5 min-[360px]:gap-1.5 sm:gap-3 md:gap-4">
-          <Link href="/about">
+          <Link href="/about" aria-label="About Kousha">
             <div className="w-11 h-11 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl shadow-lg relative cursor-pointer transform transition-all duration-200 hover:scale-110 hover:shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl"></div>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -27,7 +27,7 @@ export default function Dock() {
             </div>
           </Link>
 
-          <Link href="/experiences">
+          <Link href="/experiences" aria-label="Professional experience">
             <div className="w-11 h-11 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl shadow-lg relative cursor-pointer transform transition-all duration-200 hover:scale-110 hover:shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl"></div>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -36,7 +36,7 @@ export default function Dock() {
             </div>
           </Link>
 
-          <Link href="/projects">
+          <Link href="/projects" aria-label="Projects">
             <div className="w-11 h-11 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl shadow-lg relative cursor-pointer transform transition-all duration-200 hover:scale-110 hover:shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl"></div>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -45,7 +45,7 @@ export default function Dock() {
             </div>
           </Link>
 
-          <Link href="/contacts">
+          <Link href="/contacts" aria-label="Contact Kousha">
             <div className="w-11 h-11 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl shadow-lg relative cursor-pointer transform transition-all duration-200 hover:scale-110 hover:shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl"></div>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -56,18 +56,21 @@ export default function Dock() {
 
           <div className="w-px h-10 md:h-12 bg-gray-400/30 mx-1 sm:mx-2"></div>
 
-          <div
+          <button
+            type="button"
+            aria-label="View résumé"
             className="w-11 h-11 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl shadow-lg relative cursor-pointer transform transition-all duration-200 hover:scale-110 hover:shadow-xl block"
             onClick={() => setIsPDFModalOpen(true)}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl"></div>
-            <div className="absolute inset-0 flex items-center justify-center">
+            <span className="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl"></span>
+            <span className="absolute inset-0 flex items-center justify-center">
               <FaFileAlt className="w-5 h-5 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
-            </div>
-          </div>
+            </span>
+          </button>
 
           <a
             href="https://github.com/ktalebian"
+            aria-label="Kousha Talebian on GitHub"
             target="_blank"
             rel="noopener noreferrer"
             className="w-11 h-11 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl shadow-lg relative cursor-pointer transform transition-all duration-200 hover:scale-110 hover:shadow-xl block"

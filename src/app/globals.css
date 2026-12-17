@@ -27,3 +27,12 @@ body {
     color: var(--foreground);
     font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* Keep the panels scrollable even when the OS always shows scrollbars. */
+main * {
+    scrollbar-width: none;
+}
+
+main *::-webkit-scrollbar {
+    display: none;
+}

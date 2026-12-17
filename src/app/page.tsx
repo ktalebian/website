@@ -16,7 +16,12 @@ const textLink =
 export default function Home() {
   return (
     <div className="flex-1 min-h-0 flex flex-col">
-      <div className="relative z-10 flex-1 overflow-y-auto -mx-6 px-4 pt-4 sm:px-6 sm:pt-8">
+      <div
+        role="region"
+        aria-label="Portfolio"
+        tabIndex={0}
+        className="relative z-10 flex-1 min-h-0 overflow-y-auto -mx-6 my-3 p-4 scroll-py-4 sm:my-4 sm:px-6 focus-visible:-outline-offset-2"
+      >
         <div className="mb-4 sm:mb-8">
           <Link
             href="/about"
@@ -71,7 +76,7 @@ export default function Home() {
 
         <ProjectsWidget />
 
-        <section className="mb-8 space-y-4 bg-white/60 backdrop-blur-3xl rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg text-sm text-gray-700 leading-relaxed">
+        <section className="space-y-4 bg-white/60 backdrop-blur-3xl rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg text-sm text-gray-700 leading-relaxed">
           <h2 className="text-black font-semibold text-xl">What I work on</h2>
           <p>
             I’m a {currentRoleLabel}. At Twilio, I worked on how AI agents use

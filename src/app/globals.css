@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Let detail headers scroll when they would fill most of the card. */
+@custom-variant short (@media (max-height: 32rem));
+
 :root {
     --background: #ffffff;
     --foreground: #171717;

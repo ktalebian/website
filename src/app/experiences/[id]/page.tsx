@@ -43,7 +43,7 @@ export default async function ExperienceDetail({ params }: Props) {
 
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
+      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col short:block short:overflow-y-auto">
         <div className="relative p-6 text-center border-b border-gray-300/30 flex-shrink-0">
           <Link
             href="/experiences"

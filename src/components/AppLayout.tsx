@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface IOSLayoutProps {
   children: React.ReactNode;
@@ -11,6 +11,16 @@ interface IOSLayoutProps {
 export default function IOSLayout({ children }: IOSLayoutProps) {
   const [currentTime, setCurrentTime] = useState("9:41");
   const pathname = usePathname();
+  const scrollTarget = useRef<HTMLElement | null>(null);
+
+  function scrollToTop() {
+    scrollTarget.current?.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
 
   useEffect(() => {
     const updateTime = () => {
@@ -45,10 +55,17 @@ export default function IOSLayout({ children }: IOSLayoutProps) {
     <div className="bg-gray-100 h-[100dvh] flex flex-col relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-300"></div>
 
-      <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-32 h-9 bg-black rounded-full z-10"></div>
-
       <div className="relative z-20 flex justify-between items-center px-6 pt-4 pb-1 text-black text-sm font-semibold flex-shrink-0">
         <div className="font-bold text-base tracking-tight">{currentTime}</div>
+        <button
+          type="button"
+          aria-label="Scroll to top"
+          title="Scroll to top"
+          onClick={scrollToTop}
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-2/5 max-w-32 h-11 pt-2 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-600"
+        >
+          <span className="block h-full bg-black rounded-full" />
+        </button>
         <div className="flex items-center gap-1">
           <div className="flex gap-0.5 items-end">
             <div className="w-1 h-1 bg-black rounded-sm"></div>
@@ -65,7 +82,15 @@ export default function IOSLayout({ children }: IOSLayoutProps) {
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col min-h-0">
+      {/* Each page scrolls inside its own panel while the status bar stays put. */}
+      <div
+        className="flex-1 flex flex-col min-h-0"
+        onScrollCapture={({ target }) => {
+          if (target instanceof HTMLElement && target.scrollTop > 0) {
+            scrollTarget.current = target;
+          }
+        }}
+      >
         <div className="max-w-xl mx-auto h-full flex flex-col w-full px-6">
           {children}
         </div>

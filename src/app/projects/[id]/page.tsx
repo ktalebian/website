@@ -54,7 +54,7 @@ export default async function ProjectDetail({ params }: Props) {
 
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
+      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col short:block short:overflow-y-auto">
         <div className="relative p-6 text-center border-b border-gray-300/30 flex-shrink-0">
           <Link
             href="/projects"
@@ -63,7 +63,7 @@ export default async function ProjectDetail({ params }: Props) {
             <FaArrowLeft className="w-5 h-5 text-gray-600" />
           </Link>
 
-          <h1 className="text-black font-semibold text-xl">{project.title}</h1>
+          <h1 className="px-8 text-black font-semibold text-xl">{project.title}</h1>
           {project.featured && (
             <div className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mt-2">
               ⭐ Featured Project

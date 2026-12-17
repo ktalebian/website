@@ -15,9 +15,9 @@ import PDFModal from "./PDFModal";
 export default function Dock() {
   const [isPDFModalOpen, setIsPDFModalOpen] = useState(false);
   return (
-    <div className="relative z-10 md:px-6 pb-6">
+    <div className="relative z-10 -mx-4 min-[360px]:-mx-2 sm:mx-0 md:px-6 pb-6">
       <div className="bg-white/60 backdrop-blur-3xl rounded-2xl p-2 md:p-3 border border-gray-300/50 shadow-2xl">
-        <div className="flex justify-center items-center gap-1.5 sm:gap-3 md:gap-4">
+        <div className="flex justify-center items-center gap-0.5 min-[360px]:gap-1.5 sm:gap-3 md:gap-4">
           <Link href="/about">
             <div className="w-11 h-11 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl shadow-lg relative cursor-pointer transform transition-all duration-200 hover:scale-110 hover:shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl"></div>

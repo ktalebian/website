@@ -7,17 +7,17 @@ export default function ProjectsWidget() {
 
   return (
     <div className="mb-8">
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl p-6 border border-gray-300/50 shadow-lg">
-        <div className="flex items-center justify-between mb-4">
+      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 className="text-black font-semibold text-xl">Latest Projects</h3>
           <Link
             href="/projects"
-            className="text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors"
+            className="whitespace-nowrap text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors"
           >
             View All →
           </Link>
         </div>
-        
+
         <div className="space-y-4">
           {latestProjects.map((project) => (
             <Link

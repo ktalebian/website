@@ -22,8 +22,8 @@ export default function Contacts() {
   };
 
   return (
-    <div className="relative z-10 flex-1 pt-8">
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden">
+    <div className="relative z-10 flex-1 min-h-0 pt-8 pb-4">
+      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg max-h-full overflow-y-auto wrap-anywhere">
         <PageHeader
           icon={<FaAddressBook className="w-8 h-8 text-white" />}
           title="Contact"
@@ -93,7 +93,7 @@ export default function Contacts() {
                   LinkedIn
                 </p>
                 <p className="text-black font-medium">
-                  linkedin.com/in/koushatalebian
+                  linkedin.com/in/<wbr />koushatalebian
                 </p>
               </div>
               <FaExternalLinkAlt className="w-4 h-4 text-gray-400" />
@@ -114,7 +114,7 @@ export default function Contacts() {
                 <p className="text-gray-600 text-xs uppercase tracking-wide">
                   GitHub
                 </p>
-                <p className="text-black font-medium">github.com/ktalebian</p>
+                <p className="text-black font-medium">github.com/<wbr />ktalebian</p>
               </div>
               <FaExternalLinkAlt className="w-4 h-4 text-gray-400" />
             </a>

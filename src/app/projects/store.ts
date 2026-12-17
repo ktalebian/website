@@ -16,6 +16,44 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "raincouver",
+    title: "Raincouver",
+    description:
+      "Explore Vancouver’s rain history and check live radar.",
+    longDescription:
+      "How much of a rainy day in Vancouver is actually wet? I built Raincouver to find out. Using hourly weather records from Vancouver Harbour, I found that 67% of rainy days still had four or more dry hours in a row between 9 am and 5 pm.",
+    technologies: ["JavaScript", "Node.js", "Python", "Vercel"],
+    liveUrl: "https://raincouver.app/",
+    githubUrl: "https://github.com/ktalebian/raincover",
+    imageUrl: "https://raincouver.app/assets/raincouver.jpg",
+    category: "Web Development",
+    team: "Solo project",
+    highlights: [
+      "Explore a rain calendar built from 3,469 days of complete observations from 2016 to 2025.",
+      "Compare travel dates or check how often a specific time stayed dry for an outdoor event.",
+      "Check live radar and the last 24 hours of rainfall from Environment Canada.",
+    ],
+  },
+  {
+    id: "sogi123",
+    title: "SOGI 123 Archive",
+    description:
+      "Search SOGI 123 teaching materials in English and French.",
+    longDescription:
+      "I built an independent archive of the SOGI 123 website so teachers and families can keep finding lesson plans, classroom tools and answers to common questions about sexual orientation and gender identity. The original materials and credits are preserved in both languages.",
+    technologies: ["Node.js", "Python", "Cheerio", "Vercel"],
+    liveUrl: "https://sogi123archive.org/",
+    githubUrl: "https://github.com/ktalebian/sogi123",
+    imageUrl: "https://sogi123archive.org/wp-content/uploads/2024/05/sogihero.jpg",
+    category: "Digital Preservation",
+    team: "Solo project",
+    highlights: [
+      "Kept the original HTML and file checksums so the archive can be verified.",
+      "Built resource indexes that work without JavaScript.",
+      "Created a guide to updated links for references in archived PDFs.",
+    ],
+  },
+  {
     id: "twilio-signature-cli",
     title: "Twilio Signature CLI",
     description: "A command-line tool for generating Twilio signatures.",

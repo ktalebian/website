@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${project.title} - Project by Kousha Talebian`,
+    title: project.title,
     description: project.longDescription || project.description,
     keywords: [...project.technologies, "Kousha Talebian", "project"],
     openGraph: {
@@ -28,8 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: project.imageUrl || "https://koushatalebian.com/kousha.webp",
-          width: 1200,
-          height: 630,
           alt: project.title,
         },
       ],
@@ -41,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [project.imageUrl || "https://koushatalebian.com/kousha.webp"],
     },
     alternates: {
-      canonical: `https://koushatalebian.com/${id}`,
+      canonical: `https://koushatalebian.com/projects/${id}`,
     },
   };
 }

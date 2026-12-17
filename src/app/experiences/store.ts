@@ -12,7 +12,6 @@ export interface Experience {
   related: { href: string; label: string; text: string }[];
   achievements: string[];
   technologies: string[];
-  current?: boolean;
   companyUrl?: string;
   teamSize?: string;
   reportingTo?: string;
@@ -24,21 +23,21 @@ export const experiences: Experience[] = [
     company: "Twilio",
     companyLogo: "/images/twilio.webp",
     position: "Principal-level R&D",
-    duration: "01/2025 – present",
+    duration: "Started 01/2025",
     location: "Vancouver, British Columbia, Canada",
     pageTitle: "AI Research and API Design at Twilio",
     description:
-      "I lead work on Twilio’s APIs for AI agents and tool calling, and built integrations for product launches with OpenAI and Google Gemini.",
+      "I led work on Twilio’s APIs for AI agents and tool calling, and built integrations for product launches with OpenAI and Google Gemini.",
     achievements: [
-      "I’m adapting Twilio’s APIs so applications built around large language models can use them as tools.",
+      "I adapted Twilio’s APIs so applications built around large language models could use them as tools.",
       "I engineered integrations for OpenAI and Gemini launches. That work led to three publications and one patent filing that remains unpublished.",
-      "I also lead Horizon 3 research into uses of AI beyond Twilio’s existing products. The specifics of that work are confidential.",
+      "I also led Horizon 3 research into uses of AI beyond Twilio’s existing products. The specifics of that work are confidential.",
     ],
     contextTitle: "What changes when an agent calls an API?",
     context: [
       "A developer reading an API reference can compare examples, try a request and inspect the response. In a conversation, an agent may have to choose an operation and supply its inputs from a few words spoken by a caller. A distinction that looks obvious on a screen can be easy to miss in speech.",
       "Take a simple request to send a message. Who should receive it? Is the caller dictating a draft or asking to send it now? If a previous attempt timed out, has the message already gone out? Those questions touch three different parts of the design. The tool needs a precise description, the application needs to know what the caller authorized, and the result needs to tell the agent what happened.",
-      "My research also covers how agents communicate with one another. I’ve worked with voice and text agents and explored the Model Context Protocol (MCP) and Agent2Agent (A2A). One question that carries across both settings is how much authority should pass from one participant to the next.",
+      "My research also covered how agents communicate with one another. I worked with voice and text agents and explored the Model Context Protocol (MCP) and Agent2Agent (A2A). One question that carries across both settings is how much authority should pass from one participant to the next.",
     ],
     related: [
       {
@@ -53,7 +52,6 @@ export const experiences: Experience[] = [
       },
     ],
     technologies: ["LLMs", "AI Integration", "API Design", "OpenAI", "Gemini"],
-    current: true,
     companyUrl: "https://twilio.com",
   },
   {
@@ -85,7 +83,7 @@ export const experiences: Experience[] = [
       },
       {
         href: "/experiences/twilio-r-and-d",
-        label: "AI research at Twilio, 2025 onward",
+        label: "AI research and API design at Twilio",
         text: "My focus expanded from building a conversational product to designing the APIs that agents can call while helping someone.",
       },
     ],

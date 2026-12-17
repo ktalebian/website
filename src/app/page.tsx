@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata, siteTitle } from "@/lib/seo";
+import { currentRoleLabel } from "@/lib/profile";
 import { Dock, ProjectsWidget } from "@/components";
 
 export const metadata = pageMetadata({
   path: "/",
   title: siteTitle,
-  description:
-    "Kousha Talebian is a principal engineer at Twilio in Vancouver, BC. Explore his work on voice AI, developer tools and local projects like Raincouver.",
+  description: `Kousha Talebian is a ${currentRoleLabel}. Explore his work on voice AI, developer tools and Vancouver projects like Raincouver.`,
 });
 
 const textLink =
@@ -60,7 +60,7 @@ export default function Home() {
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-red-500 rounded-full"></div>
                     <span className="text-gray-600 text-xs">
-                      Principal Engineer at Twilio, Inc
+                      {currentRoleLabel}
                     </span>
                   </div>
                 </div>
@@ -74,10 +74,10 @@ export default function Home() {
         <section className="mb-8 space-y-4 bg-white/60 backdrop-blur-3xl rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg text-sm text-gray-700 leading-relaxed">
           <h2 className="text-black font-semibold text-xl">What I work on</h2>
           <p>
-            At Twilio I work on how AI agents use APIs. One of the hardest parts
-            of a voice conversation is the silence after you finish speaking. A
-            two-second pause is long enough to wonder whether anyone heard you.
-            On the{" "}
+            I’m a {currentRoleLabel}. At Twilio, I worked on how AI agents use
+            APIs and respond to callers. One of the hardest parts of a voice
+            conversation is the silence after you finish speaking. A two-second
+            pause is long enough to wonder whether anyone heard you. On the{" "}
             <Link
               className={textLink}
               href="/experiences/twilio-principal-software-engineer-2024"
@@ -88,7 +88,7 @@ export default function Home() {
             milliseconds.
           </p>
           <p>
-            Before that I worked on Twilio Flex, the software behind contact
+            Earlier, I worked on Twilio Flex, the software behind contact
             centres. I built tools that let developers{" "}
             <Link
               className={textLink}

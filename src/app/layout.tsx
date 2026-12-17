@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { author, origin, portrait } from "@/lib/seo";
+import { currentRole } from "@/lib/profile";
 import JsonLd from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -69,11 +70,11 @@ export default function RootLayout({
               name: author,
               url: `${origin}/`,
               image: portrait,
-              jobTitle: "Principal Engineer",
+              jobTitle: currentRole.position,
               worksFor: {
                 "@type": "Organization",
-                name: "Twilio",
-                url: "https://www.twilio.com/",
+                name: currentRole.company,
+                url: currentRole.companyUrl,
               },
               address: {
                 "@type": "PostalAddress",

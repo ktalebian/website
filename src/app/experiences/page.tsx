@@ -1,17 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FaMapMarkerAlt, FaChevronRight, FaBriefcase } from "react-icons/fa";
+import { SiOpenai } from "react-icons/si";
 import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
 import { experiences } from "./store";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
+import { currentRole, currentRoleLabel } from "@/lib/profile";
 
 export const metadata = pageMetadata({
-  title: "Engineering Roles at Twilio and iCracked",
-  description:
-    "Follow Kousha Talebian’s engineering work at Twilio and iCracked, from embedded Linux and developer tools to distributed systems and voice AI.",
+  title: `Work at ${currentRole.company}, Twilio and iCracked`,
+  description: `Kousha Talebian is a ${currentRoleLabel}. Explore his earlier work on voice AI, developer tools and embedded Linux at Twilio and iCracked.`,
   path: "/experiences",
 });
 
@@ -24,20 +25,39 @@ export default function Experiences() {
           <PageHeader
             icon={<FaBriefcase className="w-8 h-8 text-white" />}
             title="Professional Experience"
-            subtitle="From embedded Linux to voice AI"
+            subtitle="From embedded Linux to AI"
             gradientFrom="from-blue-500"
             gradientTo="to-blue-600"
             backUrl="/"
           />
 
-          <p className="p-4 text-sm leading-relaxed text-gray-700 border-b border-gray-300/30">
-            I started out writing software for a battery-powered computer. At
-            Twilio I moved from developer tools to the services that run contact
-            centres. Today I work on voice assistants and how AI agents call
-            APIs. Each role below covers a different engineering problem, from
-            getting Linux to boot in seconds to keeping software working during
-            a partial outage.
-          </p>
+          <section className="flex items-start gap-4 p-4 border-b border-gray-300/30">
+            <SiOpenai
+              className="size-12 shrink-0 p-1 text-black"
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <h2 className="font-medium text-black">{currentRole.position}</h2>
+              <div className="flex items-center flex-wrap gap-2 mt-1">
+                <span className="text-gray-700 font-medium text-sm">
+                  {currentRole.company}
+                </span>
+                <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
+                  Current
+                </span>
+              </div>
+            </div>
+          </section>
+          <div className="p-4 border-b border-gray-300/30">
+            <h2 className="font-semibold text-black mb-1">Previous roles</h2>
+            <p className="text-sm leading-relaxed text-gray-700">
+              I started out writing software for a battery-powered computer at
+              iCracked. At Twilio I moved from developer tools to the services
+              that run contact centres, then to voice assistants and APIs for AI
+              agents. These projects ranged from getting Linux to boot in
+              seconds to keeping software working during a partial outage.
+            </p>
+          </div>
           <div className="divide-y divide-gray-300/30">
             {experiences.map((experience) => (
               <Link key={experience.id} href={`/experiences/${experience.id}`}>
@@ -56,11 +76,6 @@ export default function Experiences() {
                         <h2 className="text-black font-medium text-base">
                           {experience.position}
                         </h2>
-                        {experience.current && (
-                          <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
-                            Current
-                          </span>
-                        )}
                       </div>
 
                       <div className="flex items-center gap-2 mb-2">

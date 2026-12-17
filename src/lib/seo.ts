@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { currentRoleLabel } from "./profile";
 
 export const origin = "https://www.koushatalebian.com";
 export const author = "Kousha Talebian";
 export const portrait = `${origin}/kousha.webp`;
-export const siteTitle = `${author} | Principal Engineer at Twilio`;
+export const siteTitle = `${author} | ${currentRoleLabel}`;
 
 interface PageInfo {
   path: string;

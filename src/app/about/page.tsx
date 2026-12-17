@@ -9,11 +9,11 @@ import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
+import { currentRoleLabel } from "@/lib/profile";
 
 export const metadata = pageMetadata({
   title: "From Physics to Software Engineering",
-  description:
-    "Meet Kousha Talebian, an Iranian Canadian engineer in Vancouver. Read how building Neopets pages led to a career in software and AI at Twilio.",
+  description: `Meet Kousha Talebian, a ${currentRoleLabel} based in Vancouver. His path into engineering started with HTML and a virtual pet on Neopets.`,
   path: "/about",
 });
 
@@ -26,7 +26,7 @@ export default function About() {
           <PageHeader
             image="/kousha.webp"
             title="Kousha Talebian"
-            subtitle="Principal Engineer at Twilio"
+            subtitle={currentRoleLabel}
             backUrl="/"
           />
           <div className="p-6 space-y-6">
@@ -82,8 +82,10 @@ export default function About() {
                   random friends I make in the most unexpected places.
                 </p>
                 <p>
-                  Currently, I&apos;m diving deep into AI research, specifically
-                  exploring how to secure Agent-to-Agent communication.
+                  I’m a {currentRoleLabel}. Before that, I worked on voice AI
+                  and developer tools at Twilio. One research question I’ve
+                  explored is how AI agents can communicate securely with one
+                  another.
                 </p>
                 <p>
                   One of my{" "}

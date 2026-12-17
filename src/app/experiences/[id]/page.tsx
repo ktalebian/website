@@ -66,11 +66,6 @@ export default async function ExperienceDetail({ params }: Props) {
           <p className="text-blue-600 font-medium text-sm mt-1">
             {experience.company}
           </p>
-          {experience.current && (
-            <div className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-2">
-              Current Position
-            </div>
-          )}
         </div>
 
         <div className="flex-1 overflow-y-auto min-h-0">

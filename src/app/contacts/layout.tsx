@@ -1,10 +1,10 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
+import { currentRoleLabel } from "@/lib/profile";
 
 export const metadata = pageMetadata({
   title: "Contact and Professional Profiles",
-  description:
-    "Contact Kousha Talebian, a principal engineer in Vancouver, BC. Find his email, phone number, LinkedIn profile, GitHub projects and résumé.",
+  description: `Contact Kousha Talebian, ${currentRoleLabel}, based in Vancouver, BC. Find his email, phone number, LinkedIn, GitHub and résumé.`,
   path: "/contacts",
 });
 

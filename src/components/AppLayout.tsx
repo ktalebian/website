@@ -52,9 +52,7 @@ export default function IOSLayout({ children }: IOSLayoutProps) {
   }, []);
 
   return (
-    <div className="bg-gray-100 h-[100dvh] flex flex-col relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-300"></div>
-
+    <div className="h-[100dvh] flex flex-col relative overflow-hidden">
       <header className="relative z-20 flex justify-between items-center px-6 pt-4 pb-1 text-black text-sm font-semibold flex-shrink-0">
         <div className="font-bold text-base tracking-tight">{currentTime}</div>
         <button

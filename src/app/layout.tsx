@@ -24,6 +24,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  colorScheme: "light",
   themeColor: "#f3f4f6",
 };
 
@@ -95,7 +96,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-linear-to-b from-gray-100 to-gray-300`}
       >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-QWPHKX22ST"

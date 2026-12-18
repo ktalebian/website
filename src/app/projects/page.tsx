@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Software Projects and Open Source Tools",
   description:
-    "Explore Kousha Talebian’s projects, from a Vancouver rain planner and a bilingual teaching archive to developer tools and an event ticketing platform.",
+    "Explore Kousha Talebian’s projects, including Raincouver’s Metro Vancouver weather map, a bilingual teaching archive, developer tools and an event platform.",
   path: "/projects",
 });
 

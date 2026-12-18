@@ -100,16 +100,17 @@ export default function About() {
                   another.
                 </p>
                 <p>
-                  One of my{" "}
+                  I started{" "}
                   <SiteLink
-                    href="/projects"
+                    href="/projects/raincouver"
                     className="text-blue-700 underline"
                   >
-                    side projects
+                    Raincouver
                   </SiteLink>{" "}
-                  started with a question about everyday life in Vancouver. How
-                  often can you fit a walk into a rainy day? If you have a
-                  question of your own,{" "}
+                  to find out how often I could fit a walk into a rainy day.
+                  It grew into a weather map that lets me check conditions
+                  across Metro Vancouver, neighbourhood by neighbourhood.
+                  If you have a question of your own,{" "}
                   <SiteLink
                     className="text-blue-700 underline"
                     href="/contacts"

@@ -146,18 +146,18 @@ export default function Contacts() {
           </details>
           <details>
             <summary className="font-medium text-black cursor-pointer py-1">
-              Have a question about Vancouver rain data?
+              Does the Raincouver map look different from the weather outside?
             </summary>
             <p className="mt-2">
-              For{" "}
+              If a reading on{" "}
               <SiteLink className={textLink} href="/projects/raincouver">
                 Raincouver
-              </SiteLink>
-              , include the date, time and neighbourhood you were looking at.
-              The live radar and the hourly gauge at Vancouver Harbour cover
-              different intervals. If you’re comparing a reading with what you
-              saw outside, knowing which view you used helps me check the right
-              observation.
+              </SiteLink>{" "}
+              looks off, send me the neighbourhood, date and time, and tell me
+              whether you were looking at live radar or an hourly forecast.
+              The map estimates conditions at one point in each area, so a
+              shower can miss that spot and still reach your street. There’s
+              no need to share your address.
             </p>
           </details>
           <details>

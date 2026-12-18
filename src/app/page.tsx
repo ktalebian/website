@@ -9,7 +9,7 @@ import ScrollPanel from "@/components/ScrollPanel";
 export const metadata = pageMetadata({
   path: "/",
   title: siteTitle,
-  description: `Kousha Talebian is a ${currentRoleLabel}. Explore his work on voice AI, developer tools and Vancouver projects like Raincouver.`,
+  description: `Kousha Talebian is a ${currentRoleLabel}. Explore his work on voice AI, developer tools and Raincouver, a weather map for Metro Vancouver.`,
 });
 
 const textLink =
@@ -126,10 +126,13 @@ export default function Home() {
             .
           </p>
           <p>
-            I still build things to answer questions I have at home. If it
-            rained in Vancouver today, could I still have gone for a four-hour
-            walk without getting wet? That question turned into Raincouver. If
-            you’ve tried one of my projects,{" "}
+            Before a walk, I want to know if it’s raining where I’m going.
+            I built{" "}
+            <SiteLink className={textLink} href="/projects/raincouver">
+              Raincouver
+            </SiteLink>{" "}
+            so I can check the radar and compare hourly forecasts across Metro
+            Vancouver. If you’ve tried one of my projects,{" "}
             <SiteLink className={textLink} href="/contacts">
               tell me how it went
             </SiteLink>

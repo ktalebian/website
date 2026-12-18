@@ -22,36 +22,43 @@ export const projects: Project[] = [
   {
     id: "raincouver",
     title: "Raincouver",
-    pageTitle: "Raincouver — Vancouver Rain and Dry Hours",
+    pageTitle: "Raincouver — Metro Vancouver Weather Map",
     metaDescription:
-      "Find out how often Vancouver gets a four-hour break from the rain. Explore ten years of harbour observations, a trip planner and live radar.",
-    description: "Explore Vancouver’s rain history and check live radar.",
+      "See how I built Raincouver, an interactive map of live rain radar, temperatures and hourly forecasts for 136 areas across Metro Vancouver.",
+    description:
+      "Compare rain and temperature by neighbourhood across Metro Vancouver.",
     longDescription:
-      "How much of a rainy day in Vancouver is actually wet? I built Raincouver to find out. Using hourly weather records from Vancouver Harbour, I found that 67% of rainy days still had four or more dry hours in a row between 9 am and 5 pm.",
-    technologies: ["JavaScript", "Node.js", "Python", "Vercel"],
+      "Is it raining in Kitsilano but dry in Lynn Valley? I built Raincouver to compare rain and temperature across 136 areas in eight Metro Vancouver municipalities. You can replay recent radar scans or step through the next 24 hours on the map.",
+    technologies: [
+      "React Native",
+      "Expo",
+      "Cloudflare Workers",
+      "TypeScript",
+      "Cloudflare R2",
+      "Vercel",
+    ],
     liveUrl: "https://raincouver.app/",
     // Omit the Code link because https://github.com/ktalebian/raincouver is private.
-    imageUrl: "https://raincouver.app/assets/raincouver.jpg",
-    category: "Web Development",
+    imageUrl: "https://raincouver.app/assets/weather-map.jpg",
+    category: "Web & Mobile",
     team: "Solo project",
     highlights: [
-      "Explore a rain calendar built from 3,469 days of complete observations from 2016 to 2025.",
-      "Compare travel dates or check how often a specific time stayed dry for an outdoor event.",
-      "Check live radar and the last 24 hours of rainfall from Environment Canada.",
+      "Search for a neighbourhood or centre the map on your location. Your coordinates stay on your device.",
+      "Pick a forecast hour and switch between rain and temperature to compare conditions at the same time.",
+      "Follow a shower on live radar. The colour scale stays fixed as you move through time.",
     ],
     details: [
       {
-        heading: "A rainy day can still be a good day for a walk",
+        heading: "One map for web and mobile",
         paragraphs: [
-          "Say the rain wakes you up at 3 am. By breakfast the clouds have cleared and they stay away until dinner. A daily weather record will count that as a rainy day. For someone hoping to walk the seawall, it’s a perfect day.",
-          "That distinction shows up a lot in the data. The harbour recorded precipitation on 1,680 days in the sample. On 594 of those days, every hour from 9 am to 5 pm was dry. At the other extreme, 134 days had precipitation in every one of those hours. Even then, a gauge reading tells you little about how long a shower lasted.",
+          "I built the map in TypeScript with React Native and Expo so the web, iOS and Android versions share the same code. On a phone, you can collapse the forecast to see more of the map without losing your place on the timeline.",
+          "A Cloudflare Worker collects radar and forecast data from Environment and Climate Change Canada and stores a shared copy in R2. Each device can load the whole region in one request. Moving the timeline or switching layers uses data already on the device.",
         ],
       },
       {
-        heading: "Choosing a time to head out",
+        heading: "How much of a rainy day is actually wet?",
         paragraphs: [
-          "If you can walk any time on a July day, try switching the chart from all days to rainy days only. A four-hour break shows up on 96% of all July days. Even among the 61 rainy ones, 50 had room for that walk.",
-          "A booking changes the question. If a tour leaves at 9 am, a dry stretch starting at noon won’t help. The planner lets you compare specific start times. The calendar goes down to individual dates, where each estimate draws on at most ten years. For a walk today, check the latest radar and the time of the scan.",
+          "Raincouver started with a question about going for a walk. I looked at hourly records from Vancouver Harbour between 2016 and 2025. On 67% of rainy days, there were still four dry hours in a row between 9 am and 5 pm. The website keeps that rain calendar and trip planner alongside the map.",
         ],
       },
     ],

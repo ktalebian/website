@@ -30,7 +30,7 @@ export const projects: Project[] = [
       "How much of a rainy day in Vancouver is actually wet? I built Raincouver to find out. Using hourly weather records from Vancouver Harbour, I found that 67% of rainy days still had four or more dry hours in a row between 9 am and 5 pm.",
     technologies: ["JavaScript", "Node.js", "Python", "Vercel"],
     liveUrl: "https://raincouver.app/",
-    githubUrl: "https://github.com/ktalebian/raincover",
+    // Omit the Code link because https://github.com/ktalebian/raincouver is private.
     imageUrl: "https://raincouver.app/assets/raincouver.jpg",
     category: "Web Development",
     team: "Solo project",

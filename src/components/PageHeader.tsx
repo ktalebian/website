@@ -1,11 +1,10 @@
 import { ReactNode } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import { FaArrowLeft } from "react-icons/fa";
 
 interface Props {
   icon?: ReactNode;
-  image?: string;
+  image?: ReactNode;
   title: string;
   subtitle: string;
   gradientFrom?: string;
@@ -26,23 +25,17 @@ export default function PageHeader({
     <>
       <div className="relative p-6 text-center border-b border-gray-300/30">
         {backUrl && (
-          <Link
+          <SiteLink
             href={backUrl}
             aria-label="Back to home"
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 p-2 hover:bg-white/30 rounded-lg transition-colors"
+            className={`absolute left-2 sm:left-4 ${image ? "top-12" : "top-8"} p-3 hover:bg-white/30 rounded-lg transition-colors`}
           >
             <FaArrowLeft className="w-5 h-5 text-gray-600" />
-          </Link>
+          </SiteLink>
         )}
         {image ? (
           <div className="w-24 h-24 rounded-full mx-auto mb-4 overflow-hidden shadow-lg">
-            <Image
-              src={image}
-              alt={title}
-              width={96}
-              height={96}
-              className="w-full h-full object-cover"
-            />
+            {image}
           </div>
         ) : (
           <div

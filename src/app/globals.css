@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* Let detail headers scroll when they would fill most of the card. */
-@custom-variant short (@media (max-height: 32rem));
-
 :root {
     --background: #f3f4f6;
     --foreground: #171717;
@@ -14,13 +11,39 @@
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
 }
 
 body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Keep the background full bleed while controls clear the device cutout. */
+.app-screen {
+    padding-top: env(safe-area-inset-top);
+    padding-inline: max(env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.pdf-dialog {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+/* Pin the heading only when it leaves room to read. Reserve its height
+   for keyboard paging so the next block of text isn't covered. */
+@media (min-width: 22rem) and (min-height: 38rem) {
+    .detail-panel {
+        scroll-padding-top: 15rem;
+    }
+
+    .detail-header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: #f7f8fa;
+    }
 }
 
 /* Keep the panels scrollable even when the OS always shows scrollbars. */

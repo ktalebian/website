@@ -4,19 +4,14 @@ import { currentRole } from "@/lib/profile";
 import JsonLd from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { AppLayout } from "@/components";
+import { Geist } from "next/font/google";
+import AppLayout from "@/components/AppLayout";
 import Script from "next/script";
 
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -96,7 +91,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-linear-to-b from-gray-100 to-gray-300`}
+        className={`${geistSans.variable} antialiased bg-linear-to-b from-gray-100 to-gray-300`}
       >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-QWPHKX22ST"

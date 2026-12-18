@@ -1,33 +1,25 @@
-"use client";
-
-import { useState } from "react";
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import {
-  FaEnvelope,
-  FaPhone,
   FaLinkedin,
   FaGithub,
   FaMapMarkerAlt,
   FaExternalLinkAlt,
   FaAddressBook,
 } from "react-icons/fa";
+import CopyContacts from "./CopyContacts";
+import ScrollPanel from "@/components/ScrollPanel";
 import PageHeader from "@/components/PageHeader";
 
 const textLink =
   "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
 export default function Contacts() {
-  const [copied, setCopied] = useState("");
-
-  const copyToClipboard = (text: string, type: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(type);
-    setTimeout(() => setCopied(""), 2000);
-  };
-
   return (
     <div className="relative z-10 flex-1 min-h-0 pt-8 pb-4">
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg max-h-full overflow-y-auto wrap-anywhere">
+      <ScrollPanel
+        label="Contact"
+        className="bg-white/60 rounded-2xl border border-gray-300/50 shadow-lg max-h-full"
+      >
         <PageHeader
           icon={<FaAddressBook className="w-8 h-8 text-white" />}
           title="Contact"
@@ -38,62 +30,14 @@ export default function Contacts() {
         />
 
         <div className="divide-y divide-gray-300/30">
-          <button
-            type="button"
-            aria-label="Copy email address"
-            className="w-full text-left p-4 hover:bg-white/30 transition-colors cursor-pointer"
-            onClick={() => copyToClipboard("k@ousha.me", "email")}
-          >
-            <span className="flex items-center gap-4">
-              <span className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
-                <FaEnvelope className="w-5 h-5 text-white" />
-              </span>
-              <span className="flex-1">
-                <span className="block text-gray-600 text-xs uppercase tracking-wide">
-                  Email
-                </span>
-                <span className="block text-black font-medium">k@ousha.me</span>
-              </span>
-              {copied === "email" && (
-                <span className="text-green-600 text-sm font-medium">
-                  Copied!
-                </span>
-              )}
-            </span>
-          </button>
+          <CopyContacts />
 
-          <button
-            type="button"
-            aria-label="Copy phone number"
-            className="w-full text-left p-4 hover:bg-white/30 transition-colors cursor-pointer"
-            onClick={() => copyToClipboard("+17786519569", "phone")}
-          >
-            <span className="flex items-center gap-4">
-              <span className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
-                <FaPhone className="w-5 h-5 text-white" />
-              </span>
-              <span className="flex-1">
-                <span className="block text-gray-600 text-xs uppercase tracking-wide">
-                  Phone
-                </span>
-                <span className="block text-black font-medium">
-                  +1 (778) 651-9569
-                </span>
-              </span>
-              {copied === "phone" && (
-                <span className="text-green-600 text-sm font-medium">
-                  Copied!
-                </span>
-              )}
-            </span>
-          </button>
-
-          <div className="p-4 hover:bg-white/30 transition-colors cursor-pointer">
+          <div>
             <a
               href="https://linkedin.com/in/koushatalebian"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4"
+              className="flex items-center gap-4 p-4 hover:bg-white/30 transition-colors"
             >
               <div className="w-10 h-10 bg-blue-700 rounded-full flex items-center justify-center">
                 <FaLinkedin className="w-5 h-5 text-white" />
@@ -112,12 +56,12 @@ export default function Contacts() {
             </a>
           </div>
 
-          <div className="p-4 hover:bg-white/30 transition-colors cursor-pointer">
+          <div>
             <a
               href="https://github.com/ktalebian"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4"
+              className="flex items-center gap-4 p-4 hover:bg-white/30 transition-colors"
             >
               <div className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center">
                 <FaGithub className="w-5 h-5 text-white" />
@@ -174,9 +118,9 @@ export default function Contacts() {
                 open my résumé as a PDF
               </a>{" "}
               or browse my{" "}
-              <Link className={textLink} href="/experiences">
+              <SiteLink className={textLink} href="/experiences">
                 engineering experience
-              </Link>{" "}
+              </SiteLink>{" "}
               by role. The PDF gives you a short overview you can share. The
               role pages go into more detail about the projects I worked on, the
               engineering decisions involved and the results. If you’re reaching
@@ -190,9 +134,9 @@ export default function Contacts() {
             </summary>
             <p className="mt-2">
               Find the project in my{" "}
-              <Link className={textLink} href="/projects">
+              <SiteLink className={textLink} href="/projects">
                 portfolio
-              </Link>
+              </SiteLink>
               . If it has a Code link, that takes you to its GitHub repository.
               You can also email me a link to the page, the steps you took and
               what happened. A screenshot helps with layout problems. Please
@@ -206,9 +150,9 @@ export default function Contacts() {
             </summary>
             <p className="mt-2">
               For{" "}
-              <Link className={textLink} href="/projects/raincouver">
+              <SiteLink className={textLink} href="/projects/raincouver">
                 Raincouver
-              </Link>
+              </SiteLink>
               , include the date, time and neighbourhood you were looking at.
               The live radar and the hourly gauge at Vancouver Harbour cover
               different intervals. If you’re comparing a reading with what you
@@ -222,9 +166,9 @@ export default function Contacts() {
             </summary>
             <p className="mt-2">
               I maintain an independent{" "}
-              <Link className={textLink} href="/projects/sogi123">
+              <SiteLink className={textLink} href="/projects/sogi123">
                 SOGI 123 Archive
-              </Link>
+              </SiteLink>
               . Send the address of the page where you found the link, the
               resource title and whether you were using the English or French
               version. For links inside a PDF, the file name and page number
@@ -233,7 +177,7 @@ export default function Contacts() {
             </p>
           </details>
         </section>
-      </div>
+      </ScrollPanel>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import {
   FaExternalLinkAlt,
   FaGithub,
@@ -9,6 +9,7 @@ import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
 import { projects } from "./store";
 
+import ScrollPanel from "@/components/ScrollPanel";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,8 +24,8 @@ export default function Projects() {
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
       <Breadcrumbs name="Projects" path="/projects" />
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
-        <div className="flex-1 overflow-y-auto min-h-0">
+      <div className="bg-white/60 rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
+        <ScrollPanel label="Projects" className="flex-1">
           <PageHeader
             icon={<FaFolder className="w-8 h-8 text-white" />}
             title="Projects"
@@ -42,7 +43,7 @@ export default function Projects() {
               >
                 <div className="flex items-start gap-4">
                   <div className="flex-1 min-w-0">
-                    <Link
+                    <SiteLink
                       href={`/projects/${project.id}`}
                       className="block cursor-pointer"
                     >
@@ -60,7 +61,7 @@ export default function Projects() {
                       <p className="text-gray-600 text-sm mb-2 leading-relaxed">
                         {project.longDescription}
                       </p>
-                    </Link>
+                    </SiteLink>
 
                     <div className="flex flex-wrap gap-1 mb-3">
                       {project.technologies.slice(0, 3).map((tech) => (
@@ -75,11 +76,10 @@ export default function Projects() {
                       )}
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
-                          aria-label={`View ${project.title}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 px-2 py-1 bg-blue-600 text-white text-xs font-medium rounded hover:bg-blue-700 transition-colors"
@@ -88,35 +88,36 @@ export default function Projects() {
                           {project.liveUrl.endsWith(".pdf")
                             ? "View PDF"
                             : "View"}
+                          <span className="sr-only"> — {project.title}</span>
                         </a>
                       )}
 
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
-                          aria-label={`Source code for ${project.title}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 px-2 py-1 bg-gray-800 text-white text-xs font-medium rounded hover:bg-gray-900 transition-colors"
                         >
                           <FaGithub className="w-3 h-3" />
                           Code
+                          <span className="sr-only"> for {project.title}</span>
                         </a>
                       )}
                     </div>
                   </div>
 
-                  <Link
+                  <SiteLink
                     href={`/projects/${project.id}`}
                     aria-label={`Read about ${project.title}`}
                   >
                     <FaChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0 cursor-pointer" />
-                  </Link>
+                  </SiteLink>
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </ScrollPanel>
       </div>
     </div>
   );

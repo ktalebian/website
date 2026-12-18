@@ -1,30 +1,30 @@
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import { projects } from "@/app/projects/store";
-import { Tag } from "@/components";
+import Tag from "./Tag";
 
 export default function ProjectsWidget() {
   const latestProjects = projects.slice(0, 2);
 
   return (
     <div className="mb-8">
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg">
+      <div className="bg-white/60 rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 className="text-black font-semibold text-xl">Latest Projects</h2>
-          <Link
+          <SiteLink
             href="/projects"
             aria-label="View all projects"
             className="whitespace-nowrap text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors"
           >
             View All →
-          </Link>
+          </SiteLink>
         </div>
 
         <div className="space-y-4">
           {latestProjects.map((project) => (
-            <Link
+            <SiteLink
               key={project.id}
               href={`/projects/${project.id}`}
-              className="block p-4 bg-white/40 backdrop-blur-sm rounded-xl border border-gray-200/50 hover:shadow-md transition-all duration-200 hover:scale-[1.01]"
+              className="block p-4 bg-white/75 rounded-xl border border-gray-200/25 hover:shadow-md transition-all duration-200 hover:scale-[1.01]"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -53,7 +53,7 @@ export default function ProjectsWidget() {
                   </div>
                 )}
               </div>
-            </Link>
+            </SiteLink>
           ))}
         </div>
       </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import Image from "next/image";
 import { FaMapMarkerAlt, FaChevronRight, FaBriefcase } from "react-icons/fa";
 import { SiOpenai } from "react-icons/si";
@@ -6,6 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
 import { experiences } from "./store";
 
+import ScrollPanel from "@/components/ScrollPanel";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 import { currentRole, currentRoleLabel } from "@/lib/profile";
@@ -20,8 +21,8 @@ export default function Experiences() {
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
       <Breadcrumbs name="Experience" path="/experiences" />
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
-        <div className="flex-1 overflow-y-auto min-h-0">
+      <div className="bg-white/60 rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
+        <ScrollPanel label="Professional experience" className="flex-1">
           <PageHeader
             icon={<FaBriefcase className="w-8 h-8 text-white" />}
             title="Professional Experience"
@@ -64,14 +65,18 @@ export default function Experiences() {
           </div>
           <div className="divide-y divide-gray-300/30">
             {experiences.map((experience) => (
-              <Link key={experience.id} href={`/experiences/${experience.id}`}>
+              <SiteLink
+                key={experience.id}
+                href={`/experiences/${experience.id}`}
+              >
                 <div className="p-4 hover:bg-white/30 transition-colors cursor-pointer">
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-start gap-2 sm:gap-4">
                     <div className="flex-shrink-0 w-12 h-12 rounded-lg overflow-hidden relative">
                       <Image
                         src={experience.companyLogo}
                         alt={`${experience.company} logo`}
                         fill
+                        sizes="3rem"
                         className="object-contain p-1"
                       />
                     </div>
@@ -82,7 +87,7 @@ export default function Experiences() {
                         </h2>
                       </div>
 
-                      <div className="flex items-center gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
                         <span className="text-gray-700 font-medium text-sm">
                           {experience.company}
                         </span>
@@ -98,7 +103,7 @@ export default function Experiences() {
 
                       <div className="flex items-center gap-1 mb-3">
                         <FaMapMarkerAlt className="w-3 h-3 text-red-500" />
-                        <span className="text-gray-500 text-xs">
+                        <span className="text-gray-600 text-xs">
                           {experience.location}
                         </span>
                       </div>
@@ -120,10 +125,10 @@ export default function Experiences() {
                     <FaChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
                   </div>
                 </div>
-              </Link>
+              </SiteLink>
             ))}
           </div>
-        </div>
+        </ScrollPanel>
       </div>
     </div>
   );

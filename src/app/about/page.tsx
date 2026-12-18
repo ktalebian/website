@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Image from "next/image";
+import SiteLink from "@/components/SiteLink";
 import {
   FaMapMarkerAlt,
   FaGlobeAmericas,
@@ -7,6 +8,7 @@ import {
 } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
+import ScrollPanel from "@/components/ScrollPanel";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 import { currentRoleLabel } from "@/lib/profile";
@@ -21,10 +23,19 @@ export default function About() {
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
       <Breadcrumbs name="About" path="/about" />
-      <div className="bg-white/60 backdrop-blur-3xl rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
-        <div className="flex-1 overflow-y-auto min-h-0">
+      <div className="bg-white/60 rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
+        <ScrollPanel label="About" className="flex-1">
           <PageHeader
-            image="/kousha.webp"
+            image={
+              <Image
+                src="/kousha.webp"
+                alt="Kousha Talebian"
+                width={96}
+                height={96}
+                loading="eager"
+                className="w-full h-full object-cover"
+              />
+            }
             title="Kousha Talebian"
             subtitle={currentRoleLabel}
             backUrl="/"
@@ -49,13 +60,14 @@ export default function About() {
                 </p>
                 <p>
                   I actually got into coding in the most unexpected way:{" "}
-                  <Link
+                  <a
                     href="https://neopets.com"
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="text-blue-600 hover:text-blue-700 underline hover:no-underline transition-colors"
                   >
                     Neopets
-                  </Link>
+                  </a>
                   . Yes, you read that right. My coding career began with
                   crafting HTML pages for my digital companion, and honestly, it
                   was love at first{" "}
@@ -89,15 +101,21 @@ export default function About() {
                 </p>
                 <p>
                   One of my{" "}
-                  <Link href="/projects" className="text-blue-700 underline">
+                  <SiteLink
+                    href="/projects"
+                    className="text-blue-700 underline"
+                  >
                     side projects
-                  </Link>{" "}
+                  </SiteLink>{" "}
                   started with a question about everyday life in Vancouver. How
                   often can you fit a walk into a rainy day? If you have a
                   question of your own,{" "}
-                  <Link className="text-blue-700 underline" href="/contacts">
+                  <SiteLink
+                    className="text-blue-700 underline"
+                    href="/contacts"
+                  >
                     get in touch
-                  </Link>
+                  </SiteLink>
                   .
                 </p>
               </div>
@@ -205,7 +223,7 @@ export default function About() {
               </div>
             </div> */}
           </div>
-        </div>
+        </ScrollPanel>
       </div>
     </div>
   );

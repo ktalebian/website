@@ -1,3 +1,5 @@
+export const contactEmail = "k@ousha.co";
+
 export const currentRole = {
   company: "OpenAI",
   companyUrl: "https://openai.com/",

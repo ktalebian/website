@@ -9,6 +9,7 @@ import {
 import CopyContacts from "./CopyContacts";
 import ScrollPanel from "@/components/ScrollPanel";
 import PageHeader from "@/components/PageHeader";
+import { contactEmail } from "@/lib/profile";
 
 const textLink =
   "text-blue-700 underline underline-offset-2 hover:text-blue-900";
@@ -99,7 +100,7 @@ export default function Contacts() {
           <h2 className="font-semibold text-black text-base">Get in touch</h2>
           <p>
             Tap my email address or phone number above to copy it. You can also{" "}
-            <a href="mailto:k@ousha.me" className={textLink}>
+            <a href={`mailto:${contactEmail}`} className={textLink}>
               write me an email
             </a>{" "}
             or{" "}

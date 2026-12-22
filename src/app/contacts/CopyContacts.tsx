@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FaEnvelope, FaPhone } from "react-icons/fa";
+import { contactEmail } from "@/lib/profile";
 
 const contacts = [
   {
     label: "Email",
-    value: "k@ousha.me",
+    value: contactEmail,
     icon: FaEnvelope,
     color: "bg-blue-500",
   },

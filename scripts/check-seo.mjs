@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import research from "../src/data/research.json" with { type: "json" };
 
 // Use a local production build by default. Metadata always points to the public site.
 const site = "https://www.koushatalebian.com";
@@ -102,6 +103,21 @@ function checkPage(html, path) {
   }
   checkText(path, "title", title, 30, 60, titles);
   checkText(path, "description", field("description"), 120, 160, descriptions);
+  const entry = research.find((item) => path === `/research/${item.id}`);
+  const oeis = entry?.type.match(/^OEIS A\d+/)?.[0];
+  if (oeis) {
+    assert(title.includes(oeis) && field("description").includes(oeis), path + " missing OEIS ID");
+  }
+  if (entry?.citation) {
+    assert.equal(field("citation_title"), entry.title);
+    assert.equal(field("citation_publication_date"), entry.date);
+    assert.deepEqual(meta.filter((m) => m.name === "citation_author").map((m) => m.content), entry.authors);
+    for (const [key, value] of Object.entries(entry.citation)) {
+      assert.equal(field(`citation_${key}`), value);
+    }
+    const type = entry.citation.dissertation_institution ? "Thesis" : "ScholarlyArticle";
+    assert(schemas.some((s) => s["@type"] === type && s.name === entry.title), path + " missing " + type);
+  }
   for (const tag of meta.filter((m) => /^(robots|googlebot)$/i.test(m.name))) {
     assert.doesNotMatch(tag.content, /\b(noindex|none)\b/i, path);
   }

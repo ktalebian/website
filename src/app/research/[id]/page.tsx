@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import { FaArrowLeft, FaExternalLinkAlt } from "react-icons/fa";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
 import ScrollPanel, { listUrl, pageSize } from "@/components/ScrollPanel";
 import SiteLink from "@/components/SiteLink";
 import research from "@/data/research.json";
 import { visibleResearch, type ResearchEntry } from "@/lib/profile";
-import { pageMetadata } from "@/lib/seo";
+import { author, origin, pageMetadata } from "@/lib/seo";
 
 const entries = visibleResearch(research);
 type Props = { params: Promise<{ id: string }> };
@@ -24,11 +25,53 @@ function getEntry(id: string) {
 
 export async function generateMetadata({ params }: Props) {
   const entry = getEntry((await params).id);
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: entry.pageTitle ?? entry.title,
-    description: entry.summary,
+    description: entry.description ?? entry.summary,
     path: `/research/${entry.id}`,
   });
+  if (entry.citation && entry.authors && entry.date) {
+    metadata.authors = entry.authors.map((name) => ({ name }));
+    metadata.other = {
+      citation_title: entry.title,
+      citation_author: entry.authors,
+      citation_publication_date: entry.date,
+    };
+    for (const [key, value] of Object.entries(entry.citation)) {
+      if (value) metadata.other[`citation_${key}`] = value;
+    }
+  }
+  return metadata;
+}
+
+function Publication({ entry }: { entry: ResearchEntry }) {
+  const { citation, authors } = entry;
+  if (!citation || !authors || !entry.date) return null;
+  const institution = citation.dissertation_institution;
+  return <JsonLd data={{
+    "@type": institution ? "Thesis" : "ScholarlyArticle",
+    url: `${origin}/research/${entry.id}`,
+    name: entry.title,
+    author: authors.map((name) => ({
+      "@type": "Person", name,
+      "@id": name === author ? `${origin}/#person` : undefined,
+    })),
+    datePublished: entry.date,
+    abstract: entry.abstract,
+    description: entry.summary,
+    sameAs: citation.doi && `https://doi.org/${citation.doi}`,
+    publisher: institution && { "@type": "CollegeOrUniversity", name: institution },
+    isPartOf: citation.journal_title && {
+      "@type": "PublicationVolume",
+      volumeNumber: citation.volume,
+      isPartOf: { "@type": "Periodical", name: citation.journal_title },
+    },
+    publication: citation.conference_title && {
+      "@type": "PublicationEvent", name: citation.conference_title,
+    },
+    pageStart: citation.firstpage,
+    pageEnd: citation.lastpage,
+  }} />;
 }
 
 // Generate A401971 locally so the editable JSON doesn't need 5,000 numbers.
@@ -86,10 +129,14 @@ function Plot({ id, plot }: Pick<ResearchEntry, "id" | "plot">) {
 export default async function ResearchDetail({ params }: Props) {
   const entry = getEntry((await params).id);
   const page = Math.floor(entries.indexOf(entry) / pageSize) + 1;
+  const related = entries.filter((item) =>
+    entry.related?.includes(item.id) || item.related?.includes(entry.id),
+  );
 
   return (
     <div className="relative z-10 flex h-full flex-col pt-8 pb-4">
       <Breadcrumbs section="research" name={entry.title} path={`/research/${entry.id}`} />
+      <Publication entry={entry} />
       <ScrollPanel
         label="Research details"
         className="relative h-full rounded-2xl border border-gray-300/50 bg-white/60 shadow-lg"
@@ -110,11 +157,16 @@ export default async function ResearchDetail({ params }: Props) {
               {entry.type}
               {entry.date && <span className="font-normal text-gray-600"> · {entry.date}</span>}
             </p>
-            {entry.authors && <p className="mt-1">{entry.authors}</p>}
+            {entry.authors && <p className="mt-1">{new Intl.ListFormat("en-GB").format(entry.authors)}</p>}
           </div>
-          <p>{entry.summary}</p>
+          {entry.abstract ? (
+            <section>
+              <h2 className="mb-2 text-base font-medium text-black">Abstract</h2>
+              <p className="whitespace-pre-line">{entry.abstract}</p>
+            </section>
+          ) : <p>{entry.summary}</p>}
           {entry.plot && <Plot id={entry.id} plot={entry.plot} />}
-          {entry.note && <p>{entry.note}</p>}
+          {entry.note && !entry.abstract && <p>{entry.note}</p>}
           {entry.questions && (
             <section>
               <h2 className="mb-2 text-base font-medium text-black">Open questions</h2>
@@ -137,6 +189,20 @@ export default async function ResearchDetail({ params }: Props) {
               </a>
             ))}
           </div>
+          {related.length > 0 && (
+            <section>
+              <h2 className="mb-2 text-base font-medium text-black">Related research</h2>
+              <ul className="space-y-2">
+                {related.map((item) => (
+                  <li key={item.id}>
+                    <SiteLink className="text-blue-700 underline" href={`/research/${item.id}`}>
+                      {item.title}
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
       </ScrollPanel>
     </div>

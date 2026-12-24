@@ -10,12 +10,13 @@ import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
 import ScrollPanel from "@/components/ScrollPanel";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { origin, pageMetadata } from "@/lib/seo";
 import { currentRoleLabel } from "@/lib/profile";
 
 export const metadata = pageMetadata({
   title: "From Physics to Software Engineering",
-  description: `Meet Kousha Talebian, a ${currentRoleLabel} based in Vancouver. His path into engineering started with HTML and a virtual pet on Neopets.`,
+  description: `Kousha Talebian is a ${currentRoleLabel} in Vancouver. His research spans quantum dots, adaptive control and closed-loop anesthesia.`,
   path: "/about",
 });
 
@@ -23,6 +24,11 @@ export default function About() {
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
       <Breadcrumbs name="About" path="/about" />
+      <JsonLd data={{
+        "@type": "ProfilePage",
+        url: `${origin}/about`,
+        mainEntity: { "@id": `${origin}/#person` },
+      }} />
       <div className="bg-white/60 rounded-2xl border border-gray-300/50 shadow-lg overflow-hidden h-full flex flex-col">
         <ScrollPanel label="About" className="flex-1">
           <PageHeader
@@ -52,9 +58,20 @@ export default function About() {
                   to).
                 </p>
                 <p>
-                  My journey started in Physics and Biomedical Engineering, but
-                  I quickly realized I craved something faster-paced. After
-                  university, I moved to San Francisco and slept on a
+                  I studied engineering physics at UBC. During an internship at
+                  the University of Würzburg, I worked on{" "}
+                  <SiteLink className="text-blue-700 underline" href="/research/site-controlled-quantum-dots">
+                    site-controlled quantum dots
+                  </SiteLink>
+                  . I returned to UBC for a master’s in biomedical engineering,
+                  where I studied{" "}
+                  <SiteLink className="text-blue-700 underline" href="/research/automation-in-anesthesia">
+                    adaptive and PID control for anesthesia
+                  </SiteLink>
+                  .
+                </p>
+                <p>
+                  After university, I moved to San Francisco and slept on a
                   friend&apos;s couch for two weeks until I found my first job.
                   I loved the pace of software engineering in the Bay Area.
                 </p>

@@ -15,14 +15,18 @@ Give each entry a unique, stable URL slug as its `id`. The site generates `/rese
 {
   "id": "paper-slug",
   "type": "Journal article",
-  "date": "December 2026",
+  "date": "2026",
+  "authors": ["Kousha Talebian"],
+  "citation": { "journal_title": "Journal name", "doi": "10.…/…" },
   "title": "Paper title",
   "summary": "A concise statement of the problem, method and main result.",
   "links": { "arXiv": "https://arxiv.org/abs/…", "Journal": "https://doi.org/…" }
 }
 ```
 
-Optional fields include `authors`, `date` (detail page only), `pageTitle` (short browser title), `tags` (homepage topics), `teaser` (short preview), `note`, `questions` (a list of strings) and `plot` (a list of numbers). Only A401971 uses `"plot": "memory"` to calculate its terms. Use `"previewOnly": true` to show an entry in development only.
+For publications, use `authors` in byline order, `date` as the publication year and `citation` for [Google Scholar fields](https://scholar.google.com/intl/en/scholar/inclusion.html) without the `citation_` prefix. Include a DOI only for the work itself. An optional `abstract` displays the complete author-written abstract in place of the short summary and note. Use `related` to list other entry IDs. The site links them in both directions.
+
+For OEIS entries, include the sequence number in `pageTitle` and `description` for search results. Other optional fields include `tags` (homepage topics), `teaser` (short preview), `note`, `questions` (a list of strings) and `plot` (a list of numbers). Only A401971 uses `"plot": "memory"` to calculate its terms. Use `"previewOnly": true` to show an entry in development only.
 
 ## Checking a production build
 

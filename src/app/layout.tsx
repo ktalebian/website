@@ -15,6 +15,14 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const profiles = [
+  "https://github.com/ktalebian",
+  "https://linkedin.com/in/koushatalebian",
+  "https://www.researchgate.net/profile/Kousha-Talebian",
+  "https://openalex.org/A5057429819",
+  "https://www.twilio.com/en-us/blog/authors/author.ktalebian",
+];
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -52,8 +60,7 @@ export default function RootLayout({
     <html lang="en-CA">
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="me" href="https://github.com/ktalebian" />
-        <link rel="me" href="https://linkedin.com/in/koushatalebian" />
+        {profiles.map((href) => <link key={href} rel="me" href={href} />)}
         <JsonLd
           data={{
             "@type": "WebSite",
@@ -82,10 +89,7 @@ export default function RootLayout({
                 "@type": "EducationalOrganization",
                 name: "University of British Columbia",
               },
-              sameAs: [
-                "https://github.com/ktalebian",
-                "https://linkedin.com/in/koushatalebian",
-              ],
+              sameAs: profiles,
             },
           }}
         />

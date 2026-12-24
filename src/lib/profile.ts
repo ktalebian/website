@@ -13,12 +13,16 @@ export type ResearchEntry = {
   id: string;
   title: string;
   pageTitle?: string;
+  description?: string;
   type: string;
   date?: string;
   tags?: string[];
   summary: string;
   teaser?: string;
-  authors?: string;
+  authors?: string[];
+  citation?: Record<string, string | undefined>;
+  abstract?: string;
+  related?: string[];
   links: Record<string, string | undefined>;
   note?: string;
   questions?: string[];

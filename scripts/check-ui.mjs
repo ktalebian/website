@@ -28,7 +28,7 @@ async function checkLayout(page, paths) {
         const bounds = panel.getBoundingClientRect();
         const header = document.querySelector("header");
         const bottom = document
-          .querySelector("nav, footer")
+          .querySelector('nav[aria-label="Dock"], footer')
           .getBoundingClientRect();
         if (
           bounds.top < header.getBoundingClientRect().bottom ||
@@ -281,7 +281,7 @@ async function run(engine, paths) {
     await checkClipboard(page);
     assert.deepEqual(errors, []);
     const noScript = await browser.newPage({ javaScriptEnabled: false });
-    for (const section of ["projects", "experiences"]) {
+    for (const section of ["projects", "experiences", "research"]) {
       const response = await noScript.goto(
         base + "/" + section + "/missing-test-id",
       );

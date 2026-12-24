@@ -1,7 +1,7 @@
 import { origin } from "@/lib/seo";
 import JsonLd from "./JsonLd";
 
-const labels = { projects: "Projects", experiences: "Experience" };
+const labels = { projects: "Projects", experiences: "Experience", research: "Mathematics & Research" };
 
 interface BreadcrumbsProps {
   section?: keyof typeof labels;

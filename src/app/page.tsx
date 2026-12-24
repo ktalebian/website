@@ -3,7 +3,7 @@ import SiteLink from "@/components/SiteLink";
 import { pageMetadata, siteTitle } from "@/lib/seo";
 import { currentRoleLabel } from "@/lib/profile";
 import Dock from "@/components/Dock";
-import ProjectsWidget from "@/components/ProjectsWidget";
+import ProjectsWidget, { ResearchWidget } from "@/components/ProjectsWidget";
 import ScrollPanel from "@/components/ScrollPanel";
 
 export const metadata = pageMetadata({
@@ -77,6 +77,7 @@ export default function Home() {
         </div>
 
         <ProjectsWidget />
+        <ResearchWidget />
 
         <section className="space-y-4 bg-white/60 rounded-2xl p-4 sm:p-6 border border-gray-300/50 shadow-lg text-sm text-gray-700 leading-relaxed">
           <h2 className="text-black font-semibold text-xl">What I work on</h2>

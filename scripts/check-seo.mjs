@@ -154,7 +154,7 @@ for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert(!paths.has(url.pathname), "Duplicate sitemap path " + url.pathname);
   paths.add(url.pathname);
 }
-for (const path of ["/", "/about", "/contacts", "/projects", "/experiences"]) {
+for (const path of ["/", "/about", "/contacts", "/projects", "/experiences", "/research"]) {
   assert(paths.has(path), "Missing sitemap path " + path);
 }
 await Promise.all(

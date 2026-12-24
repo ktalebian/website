@@ -1,0 +1,117 @@
+[
+  {
+    "id": "a401971",
+    "type": "OEIS A401971 · Integer sequence",
+    "title": "A variant of Van Eck’s sequence",
+    "tags": ["Integer sequences", "Recurrence relations"],
+    "teaser": "The recurrence uses the gap between successive occurrences of the same value.",
+    "summary": "Set a(0) = 0. Let d(n) be the number of steps since the previous occurrence of a(n), or 0 for a first occurrence. Then a(n + 1) = |a(n) − d(n)|.",
+    "note": "The first four zeros occur at indices 0, 1, 4 and 28. Since d(28) = 28 − 4 = 24, the next term is a(29) = |0 − 24| = 24.",
+    "questions": ["Does zero occur infinitely often?", "Does every nonnegative integer occur in the sequence?"],
+    "links": {
+      "OEIS A401971": "https://oeis.org/A401971"
+    },
+    "plot": "memory"
+  },
+  {
+    "id": "a402488",
+    "previewOnly": true,
+    "type": "OEIS A402488 · Under review",
+    "title": "Lattice paths to a coordinate hyperplane",
+    "tags": ["Combinatorics", "Lattice paths"],
+    "teaser": "Paths start at (n, …, n) and end when a coordinate first reaches zero.",
+    "summary": "The term a(n) counts paths from (n, …, n) in n dimensions. Each step reduces one or two distinct coordinates by 1. Paths end when any coordinate reaches 0.",
+    "note": "From (2, 2), there are five paths through (1, 2), five through (2, 1) and three with a diagonal first step. Thus a(2) = 5 + 5 + 3 = 13. In three dimensions, a(3) = 4,146.",
+    "links": {
+      "OEIS A402488 submission": "https://oeis.org/history?seq=A402488"
+    }
+  },
+  {
+    "id": "a392305",
+    "type": "OEIS A392305 · Proposed extension",
+    "title": "Optimal play in “Fill Your Basket”",
+    "tags": ["Game theory", "C++"],
+    "teaser": "With 21 or 22 coins, the presenter needs nine points of compensation for a draw.",
+    "summary": "Ruediger Jehn’s sequence gives the compensation needed for a draw under optimal play. I computed two additional terms, a(21) = a(22) = 9.",
+    "note": "The game uses n coins numbered 1 through n. Each turn, the presenter selects one of three baskets and the placer adds an unused coin to it. The placer scores the largest final basket total and the presenter scores the second largest. For both 21 and 22 coins, the C++ program verifies that the placer can guarantee a lead of nine points and the presenter can limit it to nine.",
+    "links": {
+      "OEIS A392305": "https://oeis.org/A392305",
+      "Revision history": "https://oeis.org/history?seq=A392305",
+      "C++ source code": "https://github.com/ktalebian/a392305-checker"
+    }
+  },
+  {
+    "id": "automation-in-anesthesia",
+    "type": "Master’s thesis · University of British Columbia",
+    "date": "2017",
+    "title": "Automation in anesthesia: a look at L₁ adaptive and PID controllers",
+    "pageTitle": "Automation in anesthesia",
+    "authors": "Kousha Talebian",
+    "teaser": "A comparison of two approaches to controlling anesthesia across 44 simulated cases.",
+    "summary": "I evaluated L₁ adaptive control in 44 simulated cases and developed a method for automatically tuning a PID controller for closed-loop anesthesia.",
+    "note": "At high adaptation gains, the L₁ controller approached the behaviour of a fixed linear controller. For the PID controller, I used the dominant frequency of oscillations in the control signal to adjust the controller settings in real time.",
+    "links": {
+      "UBC Library": "https://doi.org/10.14288/1.0340639"
+    }
+  },
+  {
+    "id": "adaptive-state-feedback",
+    "type": "Journal article · European Journal of Control 23, 1–7",
+    "date": "2015",
+    "title": "Analysis of L₁ adaptive state feedback control. Why does it approximate an implementable LTI controller?",
+    "pageTitle": "L₁ adaptive state feedback control",
+    "authors": "Klaske van Heusden, Kousha Talebian and Guy A. Dumont",
+    "teaser": "An analysis of how high feedback gain affects the behaviour of an adaptive controller.",
+    "summary": "We show how a low-pass filter and high feedback gain cause an L₁ adaptive controller to approximate a linear time-invariant (LTI) controller.",
+    "note": "The filter creates an internal feedback loop. At high gain, this loop inverts the linear reference model and cancels the nonlinear effects of the adaptation law. The analysis applies to several adaptation laws.",
+    "links": {
+      "Journal article": "https://doi.org/10.1016/j.ejcon.2015.02.003",
+      "ResearchGate": "https://www.researchgate.net/publication/272569077_Analysis_of_L_1_adaptive_state_feedback_control_Why_does_it_approximate_an_implementable_LTI_controller"
+    }
+  },
+  {
+    "id": "anesthesia-control-performance",
+    "type": "Conference abstract · American Society of Anesthesiologists Annual Meeting",
+    "date": "2013",
+    "title": "Clinical Assessment of Control Performance in Closed-Loop Anesthesia",
+    "pageTitle": "Assessing closed-loop anesthesia control",
+    "authors": "Kousha Talebian, Kristian Soltesz, Guy A. Dumont and J. Mark Ansermino",
+    "teaser": "An evaluation of control performance during induction, maintenance and emergence in 112 clinical cases.",
+    "summary": "We compared standard measures of control performance with measures specific to each phase of anesthesia using data from 112 clinical cases.",
+    "note": "We measured the duration and overshoot of induction, tracking error and variability during maintenance, and rise time during emergence. Two cases had the same median absolute percentage error but differed in integrated absolute error.",
+    "links": {
+      "Abstract (PDF)": "https://lucris.lub.lu.se/ws/portalfiles/portal/33236681/soltesz13b.pdf",
+      "ResearchGate": "https://www.researchgate.net/publication/319183617_Clinical_Assessment_of_Control_Performance_in_Closed-Loop_Anesthesia"
+    }
+  },
+  {
+    "id": "anesthesia-system-usability",
+    "type": "Conference abstract · Canadian Anesthesiologists’ Society Annual Meeting",
+    "date": "2013",
+    "title": "Usability Evaluation of a Dual Closed-Loop Anesthesia System",
+    "pageTitle": "Closed-loop anesthesia system usability",
+    "authors": "Nicholas West, Guy Dumont, Sara Khosravi, Kousha Talebian, Christian Petersen, Richard Merchant and Mark Ansermino",
+    "teaser": "Fifteen anesthesia professionals evaluated the iControl v3 interface across 30 tasks.",
+    "summary": "Fifteen participants tested iControl v3, a closed-loop anesthesia system, by completing 18 safety-critical tasks and 12 administrative tasks.",
+    "note": "The evaluation identified 23 usability issues. Four led to changes in the software interface and two led to changes in the equipment.",
+    "links": {
+      "ResearchGate": "https://www.researchgate.net/publication/267452451_USABILITY_EVALUATION_OF_A_DUAL_CLOSED-LOOP_ANESTHESIA_SYSTEM",
+      "Journal supplement": "https://doi.org/10.1007/s12630-013-0063-z"
+    }
+  },
+  {
+    "id": "site-controlled-quantum-dots",
+    "type": "Conference abstract · German Physical Society, Regensburg · HL 13.6",
+    "date": "2010",
+    "title": "Site Controlled InAs Quantum Dots with ultra low densities and improved spectral uniformity",
+    "pageTitle": "Site-controlled InAs quantum dots",
+    "authors": "Carmen Drescher, Christian Schneider, Kousha Talebian, Martin Kamp, Sven Höfling, Stefan Reitzenstein, Lukas Worschech and Alfred Forchel",
+    "teaser": "The effect of growth temperature on the uniformity of light emitted by quantum dots.",
+    "summary": "At the University of Würzburg, we studied how substrate temperature affects the emission spectra of indium arsenide (InAs) quantum dots.",
+    "note": "We etched shallow holes in gallium arsenide to control where the dots formed. Individual dots grew at predefined sites spaced up to 4 μm apart.",
+    "links": {
+      "DPG abstract": "https://www.dpg-verhandlungen.de/year/2010/conference/regensburg/part/hl/session/13/contribution/6?lang=en",
+      "Session programme (PDF)": "https://www.dpg-verhandlungen.de/2010/regensburg/hl13.pdf"
+    }
+  }
+]

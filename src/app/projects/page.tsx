@@ -9,18 +9,22 @@ import PageHeader from "@/components/PageHeader";
 import Tag from "@/components/Tag";
 import { projects } from "./store";
 
-import ScrollPanel from "@/components/ScrollPanel";
+import ScrollPanel, { paginate, type ListProps } from "@/components/ScrollPanel";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Software Projects and Open Source Tools",
-  description:
-    "Explore Kousha Talebian’s projects, including Raincouver’s Metro Vancouver weather map, a bilingual teaching archive, developer tools and an event platform.",
-  path: "/projects",
-});
+export async function generateMetadata({ searchParams }: ListProps) {
+  const { url } = await paginate(projects, "/projects", searchParams);
+  return pageMetadata({
+    title: "Software Projects and Open Source Tools",
+    description:
+      "Explore Kousha Talebian’s projects, including Raincouver’s Metro Vancouver weather map, a bilingual teaching archive, developer tools and an event platform.",
+    path: url,
+  });
+}
 
-export default function Projects() {
+export default async function Projects({ searchParams }: ListProps) {
+  const { items, pager } = await paginate(projects, "/projects", searchParams);
   return (
     <div className="relative z-10 h-full pt-8 pb-4 flex flex-col">
       <Breadcrumbs name="Projects" path="/projects" />
@@ -35,8 +39,9 @@ export default function Projects() {
             backUrl="/"
           />
 
+          {pager}
           <div className="divide-y divide-gray-300/30">
-            {projects.map((project) => (
+            {items.map((project) => (
               <div
                 key={project.id}
                 className="p-4 hover:bg-white/30 transition-colors"
@@ -117,6 +122,7 @@ export default function Projects() {
               </div>
             ))}
           </div>
+          {pager}
         </ScrollPanel>
       </div>
     </div>

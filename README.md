@@ -7,6 +7,22 @@ Run `npm ci` and `npm run dev`, then open [localhost:4041](http://localhost:4041
 - Edit `src/app/page.tsx` for the homepage introduction and `src/lib/profile.ts` for the current role.
 - The project and experience lists, detail pages and sitemap use `src/app/projects/store.ts` and `src/app/experiences/store.ts`. The first two projects appear on the homepage. Keep IDs stable because they form public URLs and appear in links between pages.
 - The résumé viewer and download both use `public/resume.pdf`. Changes to the profile don’t update the PDF.
+- Add research by inserting an object at the top of [research.json](src/data/research.json). The homepage shows the first two visible entries in file order. Research and Projects each show ten items per page.
+
+Give each entry a unique, stable URL slug as its `id`. The site generates `/research/{id}`, its sitemap entry and links from the list automatically. A paper with two versions can use one record.
+
+```json
+{
+  "id": "paper-slug",
+  "type": "Journal article",
+  "date": "December 2026",
+  "title": "Paper title",
+  "summary": "A concise statement of the problem, method and main result.",
+  "links": { "arXiv": "https://arxiv.org/abs/…", "Journal": "https://doi.org/…" }
+}
+```
+
+Optional fields include `authors`, `date` (detail page only), `pageTitle` (short browser title), `tags` (homepage topics), `teaser` (short preview), `note`, `questions` (a list of strings) and `plot` (a list of numbers). Only A401971 uses `"plot": "memory"` to calculate its terms. Use `"previewOnly": true` to show an entry in development only.
 
 ## Checking a production build
 
